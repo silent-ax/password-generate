@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Generador de contraseñas</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="page">
+    <main class="page__main">
+      <header class="page__header">
+        <span class="page__icon" aria-hidden="true">
+          <span class="page__lock"></span>
+        </span>
+        <h1 class="page__title">Generador de contraseñas</h1>
+        <p class="page__description">
+          Personaliza la longitud y los caracteres de tu próxima contraseña.
+        </p>
+      </header>
+
+      <section class="generator" aria-labelledby="generator-title">
+        <div class="generator__result">
+          <div class="generator__result-heading">
+            <h2 class="generator__title" id="generator-title">Tu contraseña</h2>
+            <span class="generator__badge">Ejemplo</span>
+          </div>
+
+          <div class="generator__password-box">
+            <input
+              class="generator__password"
+              id="password"
+              type="text"
+              value="T8#mK2@qL7!vP4$x"
+              aria-labelledby="generator-title"
+              readonly
+              spellcheck="false"
+            />
+            <button class="generator__copy" type="button">
+              <span class="generator__copy-icon" aria-hidden="true"></span>
+              Copiar
+            </button>
+          </div>
+
+          <div class="generator__strength">
+            <span class="generator__strength-label">Fortaleza estimada</span>
+            <div class="generator__strength-bars" aria-hidden="true">
+              <span
+                class="generator__strength-bar generator__strength-bar--active"
+              ></span>
+              <span
+                class="generator__strength-bar generator__strength-bar--active"
+              ></span>
+              <span
+                class="generator__strength-bar generator__strength-bar--active"
+              ></span>
+              <span
+                class="generator__strength-bar generator__strength-bar--active"
+              ></span>
+            </div>
+            <span class="generator__strength-value">Fuerte</span>
+          </div>
+        </div>
+
+        <form class="generator__form">
+          <div class="generator__length">
+            <div class="generator__length-heading">
+              <label class="generator__label" for="length"
+                >Longitud de la contraseña</label
+              >
+              <output class="generator__length-value" for="length">16</output>
+            </div>
+
+            <input
+              class="generator__range"
+              type="range"
+              id="length"
+              name="length"
+              min="8"
+              max="64"
+              value="16"
+            />
+            <div class="generator__range-limits" aria-hidden="true">
+              <span>8 caracteres</span>
+              <span>64 caracteres</span>
+            </div>
+          </div>
+
+          <fieldset class="generator__options">
+            <legend class="generator__legend">Tipos de caracteres</legend>
+
+            <div class="generator__options-list">
+              <label class="generator__option">
+                <span class="generator__option-text">
+                  <span class="generator__option-name">Mayúsculas</span>
+                  <span class="generator__option-example">A – Z</span>
+                </span>
+                <input
+                  class="generator__checkbox"
+                  type="checkbox"
+                  name="uppercase"
+                  checked
+                />
+              </label>
+
+              <label class="generator__option">
+                <span class="generator__option-text">
+                  <span class="generator__option-name">Minúsculas</span>
+                  <span class="generator__option-example">a – z</span>
+                </span>
+                <input
+                  class="generator__checkbox"
+                  type="checkbox"
+                  name="lowercase"
+                  checked
+                />
+              </label>
+
+              <label class="generator__option">
+                <span class="generator__option-text">
+                  <span class="generator__option-name">Números</span>
+                  <span class="generator__option-example">0 – 9</span>
+                </span>
+                <input
+                  class="generator__checkbox"
+                  type="checkbox"
+                  name="numbers"
+                  checked
+                />
+              </label>
+
+              <label class="generator__option">
+                <span class="generator__option-text">
+                  <span class="generator__option-name">Símbolos</span>
+                  <span class="generator__option-example">! @ # $ %</span>
+                </span>
+                <input
+                  class="generator__checkbox"
+                  type="checkbox"
+                  name="symbols"
+                  checked
+                />
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="generator__submit" type="button">
+            Generar contraseña
+            <span class="generator__arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+
+      <p class="page__note">
+        Vista previa de la interfaz. La generación y la copia estarán
+        disponibles al implementar JavaScript.
+      </p>
+    </main>
+  </body>
+</html>
