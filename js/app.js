@@ -17,15 +17,11 @@ function initializeApp() {
     generatorLength,
     generatorLengthValue,
   ) {
-    generatorLength.value = 16;
     generatorLengthValue.value = generatorLength.value;
   }
 
-  generatorLength.addEventListener("input", (e) => {
-    const lengthValue = e.target.value;
-
-    generatorLengthValue.value = lengthValue;
-    generatorLengthValue.textContent = lengthValue;
+  generatorLength.addEventListener("input", () => {
+    loadInitialGeneratorLengthValue(generatorLength, generatorLengthValue);
   });
 
   loadInitialGeneratorLengthValue(generatorLength, generatorLengthValue);
