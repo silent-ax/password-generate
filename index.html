@@ -62,13 +62,18 @@
           </div>
         </div>
 
-        <form class="generator__form">
+        <form class="generator__form" data-js="generator-form">
           <div class="generator__length">
             <div class="generator__length-heading">
               <label class="generator__label" for="length"
                 >Longitud de la contraseña</label
               >
-              <output class="generator__length-value" for="length">16</output>
+              <output
+                class="generator__length-value"
+                for="length"
+                data-js="generator-length-value"
+                >16</output
+              >
             </div>
 
             <input
@@ -156,5 +161,6 @@
         disponibles al implementar JavaScript.
       </p>
     </main>
+    <script src="./js/app.js"></script>
   </body>
 </html>
