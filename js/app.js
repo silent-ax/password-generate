@@ -13,9 +13,11 @@ function initializeApp() {
     'output[data-js="generator-length-value"]',
   );
 
-  const generatorPassword = document.querySelector(
-    "input[data-js='generator-password']",
+  const passwordOutput = document.querySelector(
+    'input[data-js="password-output"]',
   );
+
+  const copyButton = document.querySelector('button[data-js="copy-password"]');
 
   function loadInitialGeneratorLengthValue(
     generatorLength,
@@ -64,8 +66,8 @@ function initializeApp() {
     return `${lettersUppercase}${lettersLowercase}${numbers}${symbols}`;
   }
 
-  function updateGeneratorPassword(generatorPassword, password) {
-    generatorPassword.value = password;
+  function updatePasswordOutput(passwordOutput, password) {
+    passwordOutput.value = password;
   }
 
   function submitEventHandler(event) {
@@ -98,7 +100,23 @@ function initializeApp() {
 
     const password = generatePassword(passwordLength, characters);
 
-    updateGeneratorPassword(generatorPassword, password);
+    updatePasswordOutput(passwordOutput, password);
+  }
+  async function copyPassword() {
+    const password = passwordOutput.value;
+
+    if (!password) {
+      alert("No hay una contraseña para copiar.");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(password);
+      alert("Contraseña copiada correctamente.");
+    } catch (error) {
+      console.error("Error al copiar:", error);
+      alert("No se pudo copiar la contraseña.");
+    }
   }
 
   generatorLength.addEventListener("input", () => {
@@ -106,6 +124,7 @@ function initializeApp() {
   });
 
   generatorForm.addEventListener("submit", submitEventHandler);
+  copyButton.addEventListener("click", copyPassword);
 
   loadInitialGeneratorLengthValue(generatorLength, generatorLengthValue);
 }
