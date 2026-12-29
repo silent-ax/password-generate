@@ -34,7 +34,7 @@ function initializeApp() {
     let password = "";
 
     for (let i = 0; i < passwordLength; i++) {
-      let randomNumber = "";
+      let randomNumber = 0;
 
       do {
         crypto.getRandomValues(randomValues);
@@ -88,6 +88,10 @@ function initializeApp() {
       passwordLength < 8 ||
       passwordLength > 64
     ) {
+      alert(
+        "Se necesita seleccionar al menos un tipo de caracter para generar la contraseña",
+      );
+
       return;
     }
 
@@ -102,6 +106,7 @@ function initializeApp() {
 
     updatePasswordOutput(passwordOutput, password);
   }
+
   async function copyPassword() {
     const password = passwordOutput.value;
 
